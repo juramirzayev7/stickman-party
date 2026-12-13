@@ -31,7 +31,8 @@ jobs:
           java-version: 21
           cache: gradle
 
-      # v3 "tools" paketini o'rnatmoqchi bo'ladi, Google uni olib tashlagan.
+      # v3 "tools" paketini o'rnatmoqchi bo'ladi, Google esa uni olib tashlagan.
+      # Shu sabab v4 ishlatiladi.
       - name: Android SDK o'rnatish
         uses: android-actions/setup-android@v4
         with:
@@ -42,7 +43,7 @@ jobs:
         run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
 
       - name: Paketlarni o'rnatish
-        run: npm ci
+        run: npm install
 
       - name: Web qismini yig'ish
         run: npm run build
@@ -57,9 +58,24 @@ jobs:
       - name: gradlew ni bajariladigan qilish
         run: chmod +x android/gradlew
 
+      # Maven Central ba'zan 429 (Too Many Requests) qaytaradi; qayta urinish bilan o'tadi.
       - name: Debug APK yig'ish
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: |
+          success=0
+          for i in 1 2 3; do
+            echo "=== Gradle build attempt $i/3 ==="
+            if ./gradlew assembleDebug --no-daemon --stacktrace; then
+              success=1
+              break
+            fi
+            echo "Attempt $i failed; 30s kutish..."
+            sleep 30
+          done
+          if [ "$success" != "1" ]; then
+            echo "Barcha urinishlar muvaffaqiyatsiz"
+            exit 1
+          fi
 
       - name: APK faylini yuklash
         uses: actions/upload-artifact@v4
