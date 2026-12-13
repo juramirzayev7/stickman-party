@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080b16" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Stickman Party UZ</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <div id="safe-probe" aria-hidden="true"></div>
+
+      <!-- ================= MENYU ================= -->
+      <section id="menu" class="screen">
+        <header class="menu-top">
+          <div class="brand">
+            <span class="brand-mark">SP</span>
+            <div>
+              <h1>STICKMAN PARTY <b>UZ</b></h1>
+              <p>1 telefonda 1–4 kishi · 5 mini-o'yin</p>
+            </div>
+          </div>
+          <div class="top-actions">
+            <button id="btn-full" class="pill" type="button">⛶ To'liq ekran</button>
+            <button id="btn-sound" class="pill" type="button">🔊 Ovoz: yoniq</button>
+          </div>
+        </header>
+
+        <div class="slots" id="slots"></div>
+
+        <div class="menu-bottom">
+          <div class="row">
+            <div class="mode" id="mode">
+              <button class="mode-btn is-on" data-mode="ffa" type="button">
+                Hamma o'zi uchun
+              </button>
+              <button class="mode-btn" data-mode="team" type="button">
+                Jamoaviy 2v2
+              </button>
+            </div>
+            <p class="hint-text">
+              Slotti bosing: <b>ODAM → BOT → O'CHIQ</b>. Yuqoridagi o'yinchilar
+              uchun boshqaruv 180° teskari aylanadi.
+            </p>
+          </div>
+
+          <div class="games" id="games"></div>
+
+          <button id="btn-start" class="play" type="button">O'YINNI BOSHLASH</button>
+        </div>
+      </section>
+
+      <!-- ================= PODIUM ================= -->
+      <section id="podium" class="screen hidden">
+        <div class="podium-head">
+          <h2 id="podium-title">Natijalar</h2>
+          <p id="podium-sub">Kuboklar jadvali</p>
+        </div>
+        <div class="podium-list" id="podium-list"></div>
+        <div class="podium-actions">
+          <button id="btn-next" class="play" type="button">KEYINGI O'YIN</button>
+          <button id="btn-menu" class="pill big" type="button">MENYU</button>
+        </div>
+      </section>
+
+      <!-- ================= COUNTDOWN ================= -->
+      <div id="countdown" class="countdown hidden"></div>
+
+      <!-- ================= GAME HUD ================= -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-top" id="hud-scores"></div>
+        <div class="hud-mid">
+          <span id="hud-game"></span>
+          <span id="hud-time"></span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.vite/
+
+# Android build chiqimlari
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/local.properties
+*.iml
+*.apk
+*.aab
+*.keystore
+
+.DS_Store
+Thumbs.db

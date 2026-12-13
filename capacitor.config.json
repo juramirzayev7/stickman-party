@@ -1,0 +1,11 @@
+{
+  "appId": "uz.stickman.party",
+  "appName": "Stickman Party UZ",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#080b16"
+  }
+}

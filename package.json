@@ -1,0 +1,20 @@
+{
+  "name": "stickman-party-game",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Stickman Party UZ - 4 kishilik mini-o'yinlar to'plami (Vite + HTML5 Canvas)",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
